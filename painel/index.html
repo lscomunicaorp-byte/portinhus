@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Portinhus · Meus clientes</title>
+<link rel="icon" href="https://lscomunicaorp-byte.github.io/portinhus/portinhus-3d-rosto.png">
+<style>
+@font-face{font-family:"PInter";font-weight:300 800;font-display:swap;src:url("https://lscomunicaorp-byte.github.io/portinhus/inter.woff2") format("woff2")}
+:root{--royal:#03186d;--royal2:#0b2a8f;--limao:#c2d13f;--limao2:#e9f0a8;--bege:#E6E2D3;--fundo:#f3f4f8;--tinta:#141c33;--suave:#5f6880;--linha:#e3e6ee;--coral:#ff6b57}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.45 "PInter",Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.topo{background:var(--royal);color:#fff;padding:18px 18px 64px;position:relative;overflow:hidden}
+.topo:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(194,209,63,.22),transparent 70%)}
+.topo .lin{display:flex;align-items:center;gap:12px;max-width:980px;margin:0 auto;position:relative;z-index:1}
+.marca small{display:block;color:var(--limao);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.marca b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.topo .sair{margin-left:auto;font-size:12px;opacity:.7}
+.wrap{max-width:980px;margin:-48px auto 40px;padding:0 14px;position:relative;z-index:2}
+.fala{display:flex;gap:14px;align-items:flex-end;margin-bottom:14px}
+.cara{flex:0 0 96px;width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--bege);border:3px solid var(--limao);box-shadow:0 8px 24px rgba(3,24,109,.25)}
+.cara video,.cara img{width:100%;height:100%;object-fit:cover;display:block}
+.balao{flex:1;background:#fff;border-radius:18px 18px 18px 4px;padding:14px 16px;box-shadow:0 8px 24px rgba(3,24,109,.10);border-left:5px solid var(--limao);min-height:64px}
+.balao b{color:var(--royal)}
+.balao .peq{display:block;color:var(--suave);font-size:13px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px}
+.kpi{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 0 var(--linha)}
+.kpi b{display:block;font-size:26px;font-weight:800;color:var(--royal);line-height:1.1}
+.kpi span{font-size:12px;color:var(--suave)}
+.kpi.forte{background:var(--royal);color:#fff}.kpi.forte b{color:var(--limao)}.kpi.forte span{color:#cfd6f3}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.aba{border:0;background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 1px 0 var(--linha)}
+.aba.on{background:var(--royal);color:#fff}
+.aba.novo{background:var(--limao);color:var(--royal);font-weight:800}
+.filtros{margin-left:auto;display:flex;gap:6px}
+.filtros input,.filtros select{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;max-width:190px}
+.vazio{background:#fff;border-radius:16px;padding:28px;text-align:center;color:var(--suave)}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 0 var(--linha);position:relative}
+.card.novidade{box-shadow:0 0 0 2px var(--limao),0 8px 24px rgba(3,24,109,.10)}
+.card.arq{opacity:.6}
+.cab{display:flex;gap:12px;align-items:center}
+.av{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--royal);color:var(--limao);display:grid;place-items:center;font-weight:800;font-size:17px}
+.nome{font-weight:800;font-size:16px}
+.sub{font-size:13px;color:var(--suave)}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:2px}
+.c-nunca{background:#eef0f5;color:var(--suave)}
+.c-abriu{background:#e5ebff;color:var(--royal)}
+.c-voltou{background:var(--limao);color:var(--royal)}
+.c-quente{background:var(--coral);color:#fff}
+.c-novo{background:var(--royal);color:var(--limao)}
+.acoes{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bt{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;background:#eef0f5;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.bt.wa{background:#1f9d55;color:#fff}
+.bt.pri{background:var(--royal);color:#fff}
+.bt.lim{background:var(--limao);color:var(--royal)}
+.bt:disabled{opacity:.5;cursor:default}
+.dest{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.dest div{font-size:14px;background:#f6f7fb;border-radius:10px;padding:7px 10px}
+.dest .quero{background:#fff1ee;color:#a3321f;font-weight:700}
+.imvs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.imv{flex:0 0 150px;border-radius:12px;overflow:hidden;background:#f6f7fb;text-decoration:none;font-size:12px}
+.imv img{width:150px;height:96px;object-fit:cover;display:block;background:var(--bege)}
+.imv div{padding:6px 8px}
+.imv b{display:block;color:var(--royal);font-size:13px}
+.imv .vz{display:inline-block;background:var(--royal);color:var(--limao);border-radius:6px;padding:0 6px;font-weight:800;margin-top:2px}
+.linha{margin-top:10px;border-top:1px dashed var(--linha);padding-top:8px;display:none}
+.linha.on{display:block}
+.vis{margin:8px 0 2px;font-weight:800;color:var(--royal);font-size:13px}
+.ev{font-size:13px;color:var(--tinta);padding:2px 0 2px 14px;position:relative}
+.ev:before{content:"";position:absolute;left:3px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--limao)}
+.ev i{font-style:normal;color:var(--suave);margin-right:6px}
+.nota{font-size:13px;color:var(--suave);margin-top:6px}
+.mais{background:none;border:0;color:var(--royal);font-weight:700;font-size:13px;cursor:pointer;padding:6px 0 0}
+.form{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 0 var(--linha)}
+.form h3{margin:0 0 4px;color:var(--royal)}
+.form p{margin:0 0 14px;color:var(--suave);font-size:14px}
+.campo{margin-bottom:12px}
+.campo label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.campo input,.campo textarea{width:100%;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:#fbfbfd}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--limao);border-color:var(--limao)}
+.campo small{color:var(--suave);font-size:12px}
+.prev{display:flex;gap:10px;align-items:center;background:#f6f7fb;border-radius:12px;padding:8px;margin-top:8px;font-size:13px}
+.prev img{width:72px;height:52px;object-fit:cover;border-radius:8px}
+.result{margin-top:14px;background:var(--limao2);border-radius:14px;padding:14px}
+.result code{display:block;background:#fff;border-radius:10px;padding:10px;word-break:break-all;font-size:13px;margin:8px 0}
+.erro{color:#b42318;font-size:14px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--royal);color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(3,24,109,.35);transition:transform .35s;z-index:9;max-width:92vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast img{width:34px;height:34px;border-radius:50%;background:var(--bege)}
+.toast b{color:var(--limao)}
+.cor{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 0 var(--linha)}
+.carregando{color:var(--suave);padding:30px;text-align:center}
+@media (max-width:640px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .cara{flex-basis:76px;width:76px;height:76px}
+  .filtros{margin-left:0;width:100%}.filtros input{flex:1;max-width:none}
+  .cab{flex-wrap:wrap}.acoes{margin-left:54px;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="topo"><div class="lin">
+  <div class="marca"><small>Lanportus · Portinhus</small><b>Painel de <span id="eu"></span></b></div>
+  <span class="sair" id="atual"></span>
+</div></div>
+
+<div class="wrap">
+  <div class="fala">
+    <div class="cara" id="cara"><video id="vid" muted playsinline autoplay loop poster="https://lscomunicaorp-byte.github.io/portinhus/portinhus-3d-rosto.png"></video></div>
+    <div class="balao" id="balao">Oi! Estou buscando seus clientes…</div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="abas" id="abas"></div>
+  <div id="conteudo"><div class="carregando">Carregando…</div></div>
+</div>
+<div class="toast" id="toast"><img src="https://lscomunicaorp-byte.github.io/portinhus/portinhus-3d-rosto.png" alt=""><span id="toastTxt"></span></div>
+
+<script src="https://lanportus.com.br/catalog-data.js" async onload="catalogoPronto()"></script>
+<script>
+var BOOT = null;
+// fora do Google (GitHub Pages) a chave vem depois do # do endereço: .../painel/#k=<chave>
+var API = 'https://script.google.com/macros/s/AKfycbwje2J32UNMBYmhCnzmfHIfLr2DqaiJ3asHYv7R4KaRNCYKpi-s4S6iN-zDSrQc6xZ7/exec';
+if (!BOOT) BOOT = { chave: (location.hash.match(/k=([a-z0-9]+)/i) || [])[1] || '' };
+var BASE_P = 'https://lscomunicaorp-byte.github.io/portinhus/';
+var GAP = 30 * 60 * 1000;          // 30 min sem atividade = nova visita
+var DIA = 86400000;
+var st = { dados: null, aba: 'atividade', cor: 'meus', busca: '', abertos: {}, novos: {}, primeira: true };
+var CAT = {};
+var chaveVisto = 'pp-visto-' + BOOT.chave.slice(0, 10);
+
+/* ---------- utilidades ---------- */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function srv(fn) {
+  var a = [].slice.call(arguments, 1);
+  if (!(window.google && google.script && google.script.run)) {
+    // sem cookies do Google: não cai no problema de várias contas logadas
+    var req = fn === 'painel'
+      ? fetch(API + '?api=painel&k=' + encodeURIComponent(a[0]), { credentials: 'omit', cache: 'no-store' })
+      : fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: fn, args: a }) });
+    return req.then(function (r) { return r.json(); }, function () { throw 'sem conexão com a planilha'; })
+      .then(function (j) { if (j.erro) throw j.erro; return j.r; });
+  }
+  return new Promise(function (ok, erro) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { erro(e && e.message ? e.message : String(e)); });
+    r[fn].apply(r, a);
+  });
+}
+function primeiro(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+function quando(t, agora) {
+  var d = agora - t, m = Math.round(d / 60000);
+  if (m < 1) return 'agora';
+  if (m < 60) return 'há ' + m + ' min';
+  var dt = new Date(t), hoje = new Date(agora);
+  var hh = ('0' + dt.getHours()).slice(-2) + ':' + ('0' + dt.getMinutes()).slice(-2);
+  if (dt.toDateString() === hoje.toDateString()) return 'hoje ' + hh;
+  var ontem = new Date(agora - DIA);
+  if (dt.toDateString() === ontem.toDateString()) return 'ontem ' + hh;
+  return ('0' + dt.getDate()).slice(-2) + '/' + ('0' + (dt.getMonth() + 1)).slice(-2) + ' ' + hh;
+}
+function preco(x) {
+  if (!x) return '';
+  function f(v) { return v >= 1e6 ? 'R$ ' + (v / 1e6).toFixed(v % 1e6 ? 2 : 0).replace('.', ',').replace(/,?0+$/, '') + ' mi' : 'R$ ' + Math.round(v / 1000) + ' mil'; }
+  if (x.sale) return f(x.sale);
+  if (x.rent) return 'R$ ' + x.rent.toLocaleString('pt-BR') + '/mês';
+  return '';
+}
+function catalogoPronto() {
+  var c = window.LANPORTUS_CATALOG || [];
+  (Array.isArray(c) ? c : []).forEach(function (x) { CAT[String(x.ref)] = x; });
+  if (st.dados) desenhar();
+}
+function nomePagina(p, det, ref) {
+  if (ref && CAT[ref]) return CAT[ref].title.replace(/ - Ribeirão Preto.*$/i, '');
+  if (ref) return 'imóvel ' + ref;
+  if (!p || p === '/' || /index\.html$/.test(p)) return 'a página inicial';
+  if (/imoveis\.html$/.test(p)) return 'a lista de imóveis';
+  return String(det || p).replace(/\s*[|·–-]\s*Lanportus.*$/i, '');
+}
+
+/* ---------- Portinhus (vídeo das reações) ---------- */
+var tReacao;
+function reagir(nome, ms) {
+  var v = $('vid');
+  v.innerHTML = '<source src="' + BASE_P + 'reacoes/' + nome + '.webm" type="video/webm"><source src="' + BASE_P + 'reacoes/' + nome + '.mp4" type="video/mp4">';
+  v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {});
+  clearTimeout(tReacao);
+  if (ms) tReacao = setTimeout(function () { reagir('parado'); }, ms);
+}
+var podeSom = false;
+document.addEventListener('pointerdown', function () { podeSom = true; }, { once: true });
+function plim() {
+  if (!podeSom) return;
+  try {
+    var a = new (window.AudioContext || window.webkitAudioContext)(), t = a.currentTime;
+    [880, 1320].forEach(function (f, i) {
+      var o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(0.0001, t + i * .12); g.gain.exponentialRampToValueAtTime(.18, t + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .12 + .35);
+      o.start(t + i * .12); o.stop(t + i * .12 + .4);
+    });
+  } catch (e) {}
+}
+var tToast;
+function toast(html) { $('toastTxt').innerHTML = html; $('toast').classList.add('on'); clearTimeout(tToast); tToast = setTimeout(function () { $('toast').classList.remove('on'); }, 6000); }
+
+/* ---------- leitura das visitas ---------- */
+function resumo(c, agora) {
+  var evs = c.eventos.slice().sort(function (a, b) { return a[0] - b[0]; });
+  var vis = [], cur = null;
+  evs.forEach(function (e) {
+    if (!cur || e[0] - cur.fim > GAP) { cur = { ini: e[0], fim: e[0], evs: [] }; vis.push(cur); }
+    cur.fim = e[0]; cur.evs.push(e);
+  });
+  var imv = {}, quero = [], buscas = [];
+  evs.forEach(function (e) {
+    var ev = e[1], ref = e[3];
+    if (ref && (ev === 'pagina' || ev === 'ver_imovel')) imv[ref] = (imv[ref] || 0) + 1;
+    if (ev === 'quero_visitar' && ref && quero.indexOf(ref) < 0) quero.push(ref);
+    if (ev === 'busca' && e[4] && buscas.indexOf(e[4]) < 0) buscas.push(e[4]);
+  });
+  var ult = vis.length ? vis[vis.length - 1] : null;
+  var sete = vis.filter(function (v) { return agora - v.ini < 7 * DIA; }).length;
+  var status = !vis.length ? 'nunca' : vis.length === 1 ? 'abriu' : 'voltou';
+  var quente = quero.length > 0 || sete >= 3 || (ult && vis.length >= 2 && Object.keys(imv).length >= 3 && agora - ult.fim < 3 * DIA);
+  return { vis: vis, ult: ult, imv: imv, quero: quero, buscas: buscas, status: status, quente: quente,
+    voltouHoje: vis.length >= 2 && ult && new Date(ult.ini).toDateString() === new Date(agora).toDateString(),
+    ultimaAtividade: ult ? ult.fim : 0 };
+}
+function texto(e) {
+  var ev = e[1], nomeP = nomePagina(e[2], e[4], e[3]);
+  if (ev === 'pagina') return 'Abriu ' + esc(nomeP);
+  if (ev === 'ver_imovel') return 'Viu pelo Portinhus: ' + esc(nomeP);
+  if (ev === 'quero_visitar') return '<b>Clicou em “Quero visitar”</b>: ' + esc(nomeP);
+  if (ev === 'busca') return 'Pediu ao Portinhus: “' + esc(e[4]) + '”';
+  if (ev === 'abriu') return 'Abriu o chat do Portinhus';
+  if (ev === 'busca_personalizada') return '<b>Pediu uma busca personalizada</b>';
+  if (ev === 'corretor') return '<b>Clicou para falar com o corretor</b>';
+  return esc(ev);
+}
+
+/* ---------- carregar ---------- */
+function carregar(silencioso) {
+  return srv('painel', BOOT.chave).then(function (json) {
+    var d = JSON.parse(json), agora = d.agora;
+    var visto = +(localStorage.getItem(chaveVisto) || 0);
+    var antes = st.dados;
+    d.clientes.forEach(function (c) { c.r = resumo(c, agora); });
+    // novidades: visitas que começaram depois da última vez que o painel foi aberto/atualizado
+    var noticias = [];
+    d.clientes.forEach(function (c) {
+      if (c.arquivado) return;
+      c.r.vis.forEach(function (v, i) {
+        if (v.ini > visto && visto) { st.novos[c.codigo] = true; noticias.push({ c: c, i: i, v: v }); }
+      });
+    });
+    st.dados = d;
+    var maxT = 0; d.clientes.forEach(function (c) { c.eventos.forEach(function (e) { if (e[0] > maxT) maxT = e[0]; }); });
+    localStorage.setItem(chaveVisto, String(Math.max(maxT, visto) || agora));
+    var hA = new Date(agora);
+    $('atual').textContent = 'atualizado às ' + ('0' + hA.getHours()).slice(-2) + ':' + ('0' + hA.getMinutes()).slice(-2);
+    desenhar();
+    if (noticias.length) {
+      noticias.sort(function (a, b) { return b.v.ini - a.v.ini; });
+      var n = noticias[0];
+      var qtd = Object.keys(n.c.r.imv).length;
+      toast((n.i ? '<b>' + esc(primeiro(n.c.nome)) + ' voltou!</b>' : '<b>' + esc(primeiro(n.c.nome)) + ' abriu o link!</b>') +
+        (qtd ? ' Já viu ' + qtd + (qtd > 1 ? ' imóveis.' : ' imóvel.') : ''));
+      reagir('feliz', 5000);
+      if (antes) plim();
+      document.title = '(' + noticias.length + ') Portinhus · Meus clientes';
+    }
+    st.primeira = false;
+  }).catch(function (e) {
+    if (!silencioso) $('conteudo').innerHTML = '<div class="vazio">Não consegui carregar: ' + esc(e) + '</div>';
+  });
+}
+
+/* ---------- desenho ---------- */
+function visiveis() {
+  var d = st.dados, q = st.busca.toLowerCase();
+  return d.clientes.filter(function (c) {
+    if (d.eu.admin && st.cor === 'meus' && c.corretor !== d.eu.id) return false;
+    if (d.eu.admin && st.cor !== 'meus' && st.cor !== 'todos' && c.corretor !== st.cor) return false;
+    if (q && (c.nome + ' ' + c.telefone + ' ' + c.nota).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function desenhar(forcar) {
+  var d = st.dados, agora = d.agora;
+  $('eu').textContent = d.eu.nome;
+  var lista = visiveis(), ativos = lista.filter(function (c) { return !c.arquivado; });
+  var hoje = ativos.filter(function (c) { return c.r.voltouHoje; });
+  var volt7 = ativos.filter(function (c) { return c.r.status === 'voltou' && agora - c.r.ultimaAtividade < 7 * DIA; });
+  var abriram = ativos.filter(function (c) { return c.r.status !== 'nunca'; });
+  var quentes = ativos.filter(function (c) { return c.r.quente; });
+
+  // fala do Portinhus
+  var b;
+  var recentes = ativos.filter(function (c) { return c.r.ult && agora - c.r.ult.fim < DIA; })
+    .sort(function (a, b2) { return b2.r.ultimaAtividade - a.r.ultimaAtividade; });
+  if (recentes.length) {
+    var c0 = recentes[0], qtd = Object.keys(c0.r.imv).length;
+    b = '<b>' + esc(primeiro(c0.nome)) + '</b> ' + (c0.r.vis.length > 1 ? 'voltou ao site' : 'abriu o seu link') + ' ' + quando(c0.r.ult.ini, agora) +
+      (qtd ? ' e já viu <b>' + qtd + (qtd > 1 ? ' imóveis' : ' imóvel') + '</b>' : '') + '.' +
+      (c0.r.quero.length ? ' Clicou em “Quero visitar”! 🔥' : ' Bom momento para chamar.');
+    if (recentes.length > 1) b += '<span class="peq">E mais ' + (recentes.length - 1) + (recentes.length > 2 ? ' clientes passaram' : ' cliente passou') + ' pelo site nas últimas 24 h.</span>';
+  } else if (ativos.length) {
+    b = 'Oi, ' + esc(primeiro(d.eu.nome)) + '! Ninguém passou pelo site nas últimas 24 h.<span class="peq">Eu fico de olho e aviso aqui quando um cliente abrir ou voltar.</span>';
+  } else {
+    b = 'Oi, ' + esc(primeiro(d.eu.nome)) + '! Gere o primeiro link em <b>+ Novo link</b> e mande para um cliente.<span class="peq">Quando ele abrir ou voltar ao site, eu aviso aqui o que ele olhou.</span>';
+  }
+  $('balao').innerHTML = b;
+
+  $('kpis').innerHTML =
+    '<div class="kpi forte"><b>' + hoje.length + '</b><span>voltaram hoje</span></div>' +
+    '<div class="kpi"><b>' + volt7.length + '</b><span>voltaram em 7 dias</span></div>' +
+    '<div class="kpi"><b>' + quentes.length + '</b><span>quentes 🔥</span></div>' +
+    '<div class="kpi"><b>' + abriram.length + '<small style="font-size:14px;color:var(--suave);font-weight:600"> / ' + ativos.length + '</small></b><span>abriram o link</span></div>';
+
+  var abas = [['atividade', 'Atividade'], ['todos', 'Todos os links']];
+  if (d.eu.admin) abas.push(['corretores', 'Corretores']);
+  var h = abas.map(function (a) { return '<button class="aba' + (st.aba === a[0] ? ' on' : '') + '" data-aba="' + a[0] + '">' + a[1] + '</button>'; }).join('') +
+    '<button class="aba novo' + (st.aba === 'novo' ? ' on' : '') + '" data-aba="novo">+ Novo link</button>';
+  if (st.aba === 'atividade' || st.aba === 'todos') {
+    h += '<div class="filtros"><input id="busca" placeholder="Buscar cliente" value="' + esc(st.busca) + '">';
+    if (d.eu.admin) {
+      h += '<select id="cor"><option value="meus">Meus clientes</option><option value="todos">Todos os corretores</option>' +
+        (d.corretores || []).filter(function (c) { return c.id !== d.eu.id; }).map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.nome) + '</option>'; }).join('') + '</select>';
+    }
+    h += '</div>';
+  }
+  $('abas').innerHTML = h;
+  if ($('cor')) $('cor').value = st.cor;
+
+  // formulários abertos não são redesenhados pela atualização automática (não apaga o que foi digitado)
+  if (st.aba === 'novo') { if (forcar || !$('fNome')) desenharNovo(); return; }
+  if (st.aba === 'corretores') { if (forcar || !$('cNome')) desenharCorretores(); return; }
+
+  var itens = st.aba === 'atividade'
+    ? ativos.filter(function (c) { return c.r.status !== 'nunca'; }).sort(function (a, b2) { return b2.r.ultimaAtividade - a.r.ultimaAtividade; })
+    : lista.slice().sort(function (a, b2) { return (a.arquivado - b2.arquivado) || (b2.criado - a.criado); });
+  if (!itens.length) {
+    $('conteudo').innerHTML = '<div class="vazio">' + (st.aba === 'atividade'
+      ? 'Nenhum cliente abriu os links ainda.<br>Assim que alguém abrir, aparece aqui.'
+      : 'Nenhum link gerado ainda. Clique em <b>+ Novo link</b>.') + '</div>';
+    return;
+  }
+  $('conteudo').innerHTML = itens.map(function (c) { return cartao(c, agora); }).join('');
+}
+
+function cartao(c, agora) {
+  var r = c.r, chips = '';
+  if (st.novos[c.codigo]) chips += '<span class="chip c-novo">novo</span>';
+  if (r.quente) chips += '<span class="chip c-quente">quente 🔥</span>';
+  chips += r.status === 'nunca' ? '<span class="chip c-nunca">ainda não abriu</span>'
+    : r.status === 'abriu' ? '<span class="chip c-abriu">abriu o link</span>'
+    : '<span class="chip c-voltou">voltou · ' + r.vis.length + ' visitas</span>';
+  var sub = r.ult ? 'Última visita ' + quando(r.ult.ini, agora) : 'Link criado ' + quando(c.criado, agora);
+  if (st.dados.eu.admin && c.corretor !== st.dados.eu.id && c.corretorNome) sub += ' · ' + esc(c.corretorNome);
+  var wa = '';
+  if (c.telefone) {
+    var msg = 'Oi ' + primeiro(c.nome) + ', tudo bem? Separei mais algumas opções que combinam com o que você procura. Posso te mandar?';
+    wa = '<a class="bt wa" target="_blank" href="https://wa.me/' + esc(c.telefone) + '?text=' + encodeURIComponent(msg) + '">WhatsApp</a>';
+  }
+  var h = '<div class="card' + (st.novos[c.codigo] ? ' novidade' : '') + (c.arquivado ? ' arq' : '') + '">' +
+    '<div class="cab"><div class="av">' + esc(primeiro(c.nome).charAt(0).toUpperCase()) + '</div>' +
+    '<div><div class="nome">' + esc(c.nome) + chips + '</div><div class="sub">' + sub + '</div></div>' +
+    '<div class="acoes">' + wa + '<button class="bt" data-copiar="' + esc(c.link) + '">Copiar link</button>' +
+    '<button class="bt" data-arq="' + esc(c.codigo) + '" data-v="' + (c.arquivado ? '0' : '1') + '">' + (c.arquivado ? 'Reativar' : 'Arquivar') + '</button></div></div>';
+  var dest = '';
+  r.quero.forEach(function (ref) { dest += '<div class="quero">Clicou em “Quero visitar”: ' + esc(nomePagina('', '', ref)) + '</div>'; });
+  r.buscas.slice(-2).forEach(function (t) { dest += '<div>Pediu ao Portinhus: “' + esc(t) + '”</div>'; });
+  if (dest) h += '<div class="dest">' + dest + '</div>';
+  var refs = Object.keys(r.imv).sort(function (a, b) { return r.imv[b] - r.imv[a]; });
+  if (refs.length) {
+    h += '<div class="imvs">' + refs.slice(0, 12).map(function (ref) {
+      var x = CAT[ref];
+      return '<a class="imv" target="_blank" href="https://lanportus.com.br/imovel.html?ref=' + encodeURIComponent(ref) + '">' +
+        (x && x.image ? '<img loading="lazy" src="' + esc(x.image) + '" alt="">' : '<img alt="">') +
+        '<div><b>' + esc(x ? preco(x) : 'Cód. ' + ref) + '</b>' + esc(x ? (x.neighborhood || '') : '') +
+        '<br><span class="vz">viu ' + r.imv[ref] + 'x</span> <span style="color:var(--suave)">cód. ' + esc(ref) + '</span></div></a>';
+    }).join('') + '</div>';
+  }
+  if (c.nota) h += '<div class="nota">Nota: ' + esc(c.nota) + '</div>';
+  if (r.vis.length) {
+    var aberto = st.abertos[c.codigo];
+    h += '<button class="mais" data-linha="' + esc(c.codigo) + '">' + (aberto ? 'Esconder' : 'Ver') + ' linha do tempo</button>';
+    h += '<div class="linha' + (aberto ? ' on' : '') + '">' + r.vis.slice().reverse().map(function (v, i) {
+      var n = r.vis.length - i;
+      return '<div class="vis">' + n + 'ª visita · ' + quando(v.ini, agora) + '</div>' +
+        v.evs.map(function (e) { return '<div class="ev"><i>' + quando(e[0], agora).replace(/^(hoje|ontem) /, '') + '</i>' + texto(e) + '</div>'; }).join('');
+    }).join('') + '</div>';
+  }
+  return h + '</div>';
+}
+
+function desenharNovo() {
+  $('conteudo').innerHTML =
+    '<div class="form"><h3>Novo link para um cliente</h3>' +
+    '<p>O cliente recebe um link normal do site. Quando ele abrir ou voltar, o Portinhus avisa aqui o que ele olhou.</p>' +
+    '<div class="campo"><label>Nome do cliente *</label><input id="fNome" maxlength="80" placeholder="Ex.: Mariana Souza"></div>' +
+    '<div class="campo"><label>WhatsApp do cliente</label><input id="fTel" inputmode="tel" placeholder="(16) 99999-9999"></div>' +
+    '<div class="campo"><label>Imóvel</label><input id="fImv" placeholder="Código do imóvel (ex.: 992) ou link do site">' +
+    '<small>Deixe vazio para mandar a página inicial do site.</small><div id="fPrev"></div></div>' +
+    '<div class="campo"><label>Nota (só você vê)</label><textarea id="fNota" rows="2" maxlength="300" placeholder="Ex.: procura casa térrea até 900 mil, tem filho pequeno"></textarea></div>' +
+    '<button class="bt pri" id="fGerar">Gerar link</button><div id="fErro" class="erro"></div><div id="fRes"></div></div>';
+  $('fImv').addEventListener('input', previa);
+  $('fGerar').addEventListener('click', gerar);
+  $('fNome').focus();
+}
+function refDe(s) {
+  s = String(s || '').trim();
+  if (/^[a-z0-9-]{1,20}$/i.test(s)) return s;
+  var m = s.match(/[?&]ref=([^&#]+)/); return m ? decodeURIComponent(m[1]) : '';
+}
+function previa() {
+  var ref = refDe($('fImv').value), x = CAT[ref];
+  $('fPrev').innerHTML = x ? '<div class="prev"><img src="' + esc(x.image) + '" alt=""><div><b>' + esc(preco(x)) + '</b> · cód. ' + esc(ref) + '<br>' + esc(x.title) + '</div></div>'
+    : (ref && Object.keys(CAT).length ? '<div class="prev">Não achei o código ' + esc(ref) + ' no catálogo do site.</div>' : '');
+}
+function gerar() {
+  var bt = $('fGerar'); $('fErro').textContent = ''; bt.disabled = true; bt.textContent = 'Gerando…';
+  srv('criarLink', BOOT.chave, { nome: $('fNome').value, telefone: $('fTel').value, link: $('fImv').value, nota: $('fNota').value })
+    .then(function (json) {
+      var r = JSON.parse(json), ref = refDe($('fImv').value);
+      var msg = 'Oi ' + primeiro(r.nome) + '! ' + (ref ? 'Separei esse imóvel pra você: ' : 'Separei algumas opções pra você no nosso site: ') + r.link;
+      $('fRes').innerHTML = '<div class="result"><b>Link pronto para ' + esc(r.nome) + '</b><code>' + esc(r.link) + '</code>' +
+        '<button class="bt pri" data-copiar="' + esc(r.link) + '">Copiar link</button> ' +
+        (r.telefone ? '<a class="bt wa" target="_blank" href="https://wa.me/' + esc(r.telefone) + '?text=' + encodeURIComponent(msg) + '">Enviar no WhatsApp</a> ' : '') +
+        '<button class="bt" id="fOutro">Gerar outro</button></div>';
+      bt.style.display = 'none';
+      $('fOutro').onclick = function () { desenharNovo(); };
+      reagir('feliz', 5000);
+      carregar(true);
+    })
+    .catch(function (e) { $('fErro').textContent = e; bt.disabled = false; bt.textContent = 'Gerar link'; });
+}
+
+function desenharCorretores() {
+  var d = st.dados;
+  $('conteudo').innerHTML = (d.corretores || []).map(function (c) {
+    var n = d.clientes.filter(function (x) { return x.corretor === c.id; }).length;
+    return '<div class="cor"><div class="av">' + esc(c.nome.charAt(0).toUpperCase()) + '</div><div><div class="nome">' + esc(c.nome) +
+      (c.admin ? '<span class="chip c-voltou">admin</span>' : '') + '</div><div class="sub">' + n + ' links' + (c.email ? ' · ' + esc(c.email) : '') + '</div></div>' +
+      '<div class="acoes"><button class="bt" data-copiar="' + esc(c.painel) + '">Copiar link do painel</button></div></div>';
+  }).join('') +
+    '<div class="form" style="margin-top:14px"><h3>Cadastrar corretor</h3><p>O corretor recebe um link de painel só dele. Ele vê apenas os clientes dele.</p>' +
+    '<div class="campo"><label>Nome *</label><input id="cNome" maxlength="60"></div>' +
+    '<div class="campo"><label>E-mail</label><input id="cEmail" type="email"></div>' +
+    '<button class="bt pri" id="cAdd">Cadastrar</button><div id="cErro" class="erro"></div><div id="cRes"></div></div>';
+  $('cAdd').onclick = function () {
+    var bt = this; bt.disabled = true; $('cErro').textContent = '';
+    srv('novoCorretor', BOOT.chave, { nome: $('cNome').value, email: $('cEmail').value }).then(function (json) {
+      var r = JSON.parse(json);
+      var msg = 'Oi ' + primeiro(r.nome) + '! Este é o seu painel do Portinhus, onde você gera os links para os clientes e vê quando eles voltam ao site. Guarde só pra você: ' + r.painel;
+      $('cRes').innerHTML = '<div class="result"><b>Painel de ' + esc(r.nome) + '</b><code>' + esc(r.painel) + '</code>' +
+        '<button class="bt pri" data-copiar="' + esc(r.painel) + '">Copiar</button> <a class="bt wa" target="_blank" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Mandar no WhatsApp</a></div>';
+      bt.disabled = false;
+      return carregar(true);
+    }).catch(function (e) { $('cErro').textContent = e; bt.disabled = false; });
+  };
+}
+
+/* ---------- cliques ---------- */
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('[data-aba],[data-copiar],[data-arq],[data-linha]');
+  if (!t) return;
+  if (t.dataset.aba) { st.aba = t.dataset.aba; desenhar(true); return; }
+  if (t.dataset.copiar) {
+    var txt = t.dataset.copiar;
+    var feito = function () { var o = t.textContent; t.textContent = 'Copiado ✓'; setTimeout(function () { t.textContent = o; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(feito, function () { copiaVelha(txt); feito(); });
+    else { copiaVelha(txt); feito(); }
+    return;
+  }
+  if (t.dataset.arq) {
+    t.disabled = true;
+    srv('arquivar', BOOT.chave, t.dataset.arq, t.dataset.v === '1').then(function () { return carregar(true); }).catch(function (e) { toast(esc(e)); t.disabled = false; });
+    return;
+  }
+  if (t.dataset.linha) { st.abertos[t.dataset.linha] = !st.abertos[t.dataset.linha]; desenhar(); }
+});
+function copiaVelha(txt) { var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+document.addEventListener('input', function (ev) {
+  if (ev.target.id === 'busca') { st.busca = ev.target.value; var p = ev.target.selectionStart; desenhar(); var b = $('busca'); b.focus(); b.setSelectionRange(p, p); }
+});
+document.addEventListener('change', function (ev) { if (ev.target.id === 'cor') { st.cor = ev.target.value; desenhar(); } });
+
+/* ---------- início ---------- */
+reagir('parado');
+carregar();
+setInterval(function () {
+  carregar(true);
+}, 60000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { document.title = 'Portinhus · Meus clientes'; carregar(true); } });
+</script>
+</body>
+</html>
